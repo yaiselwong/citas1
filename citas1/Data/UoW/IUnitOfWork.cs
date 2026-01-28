@@ -7,6 +7,9 @@ namespace citas1.Data.UoW
     {
         IGenericRepository<Product> Products { get; }
 
+        IGenericRepository<AdminUser> AdminUsers { get; }
+        IGenericRepository<AppUser> AppUsers { get; }
+
         Task<int> SaveAsync();
     }
 }
