@@ -1,4 +1,6 @@
 ﻿using citas1.Data;
+using citas1.Interfaces;
+using Citas1.Shared.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,11 +11,17 @@ namespace citas1.Controllers
     [ApiController]
     public class ProductController : ControllerBase
     {
-        private readonly AppDbContext _db;
+        //private readonly AppDbContext _db;
 
-        public ProductController(AppDbContext db)
+        private readonly IProductService _service;
+
+        //public ProductController(AppDbContext db)
+        //{
+        //    _db = db;
+        //}
+        public ProductController(IProductService service)
         {
-            _db = db;
+            _service = service;
         }
         [HttpGet]
         public IActionResult Get()
@@ -28,8 +36,15 @@ namespace citas1.Controllers
         [HttpGet("all")]
         public async Task<IActionResult> Getall()
         {
-            var products = await _db.Products.ToListAsync();
-            return Ok(products);
+            //var products = await _db.Products.ToListAsync();
+            return Ok(await _service.GetAllAsync());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Post(Product product)
+        {
+            var result = await _service.CreateAsync(product);
+            return CreatedAtAction(nameof(Get), new { id = result.Id }, result);
         }
     }
 }

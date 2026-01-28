@@ -1,6 +1,9 @@
 ﻿using citas1.Components;
 using citas1.Data;
+using citas1.Data.UoW;
+using citas1.Interfaces;
 using citas1.MiddleWare;
+using citas1.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +18,9 @@ builder.Services.AddRazorComponents()
 
 // API Controllers
 builder.Services.AddControllers();
+
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped<IProductService, ProductService>();
 
 var app = builder.Build();
 
