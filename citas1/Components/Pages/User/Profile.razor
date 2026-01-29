@@ -1,0 +1,27 @@
+﻿@page "/profile"
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
+@attribute [Authorize(Roles = "User")]
+
+@inject AuthenticationStateProvider AuthProvider
+
+<h3>Mi perfil</h3>
+
+@if (userName != null)
+{
+    <p>Usuario: <b>@userName</b></p>
+}
+else
+{
+    <p>Cargando...</p>
+}
+
+@code {
+    string? userName;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthProvider.GetAuthenticationStateAsync();
+        userName = authState.User.Identity?.Name;
+    }
+}

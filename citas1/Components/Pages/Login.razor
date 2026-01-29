@@ -1,0 +1,40 @@
+﻿@page "/login"
+@rendermode InteractiveServer
+@using citas1.Services
+@inject AuthApiService AuthService
+@inject NavigationManager Nav
+
+<h3>Login</h3>
+
+<select @bind="loginType">
+    <option value="user">Usuario</option>
+    <option value="admin">Admin</option>
+</select>
+
+<input placeholder="Usuario" @bind="username" />
+<input placeholder="Contraseña" type="password" @bind="password" />
+
+<button @onclick="Logintask">Entrar</button>
+<button @onclick="() => Logintask()">Probar</button>
+
+<p class="text-danger">@error</p>
+
+@code {
+    string username = "";
+    string password = "";
+    string loginType = "user";
+    string? error;
+
+    async Task Logintask()
+    {
+        Console.WriteLine("Botón clickeado");
+        var ok = await AuthService.LoginAsync(username, password, loginType);
+        if (!ok)
+        {
+            error = "Credenciales incorrectas";
+            return;
+        }
+
+        Nav.NavigateTo(loginType == "admin" ? "/admin/dashboard" : "/user/profile", true);
+    }
+}
